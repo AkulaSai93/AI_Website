@@ -4,8 +4,6 @@ import { PhoneCard, AgentDeviceCard, DashboardCard, RevenueCard, CertificateCard
 
 const delay = (s: number) => ({ animationDelay: `${s}s` });
 
-// Placeholder client names (swap for real logos later)
-const clients = ["Brightpath", "Northwind", "Lumen Labs", "Orbit", "Kite & Co", "Acme Edu"];
 
 /* Positions a card on large screens and gives it a gentle float */
 function Float({
@@ -85,21 +83,21 @@ export default function Hero() {
         </div>
 
         {/* ---------- Floating product cards (desktop), scattered ---------- */}
-        <Float className="left-0 top-[90px]" d={0.5} fly={1} tilt={-6} depth={1.4} caption="LMS · Mobile">
+        <Float className="left-0 top-[90px]" d={0.5} fly={1} tilt={-6} depth={1.4}>
           <PhoneCard />
         </Float>
 
-        <Float className="right-[1%] top-[250px]" d={0.6} fly={4} tilt={5} depth={1.1} caption="AI Calling Agent" right>
+        <Float className="right-[1%] top-[250px]" d={0.6} fly={4} tilt={5} depth={1.1}>
           <AgentDeviceCard />
         </Float>
 
-        <Float className="left-[8%] top-[480px]" d={0.7} fly={2} tilt={3} depth={0.7} caption="CRM · Pipeline">
+        <Float className="left-[8%] top-[480px]" d={0.7} fly={2} tilt={3} depth={0.7}>
           <DashboardCard />
         </Float>
         <Float className="left-[40%] top-[540px]" d={0.8} fly={0} tilt={-2} depth={0.5}>
           <RevenueCard />
         </Float>
-        <Float className="right-[14%] top-[575px]" d={0.75} fly={3} tilt={-4} depth={0.9} caption="LMS · Certificates" right>
+        <Float className="right-[14%] top-[575px]" d={0.75} fly={3} tilt={-4} depth={0.9}>
           <CertificateCard />
         </Float>
 
@@ -110,17 +108,6 @@ export default function Hero() {
         </div>
       </div>
 
-      {/* ---------- Client strip ---------- */}
-      <div className="animate-fade relative mx-auto max-w-[1100px] px-5 pb-12 pt-16 md:px-10 lg:pt-6" style={delay(1)}>
-        <p className="text-center text-[13px] text-white/40">Trusted by growing teams</p>
-        <div className="mt-7 flex flex-wrap items-center justify-center gap-x-12 gap-y-5">
-          {clients.map((c) => (
-            <span key={c} className="font-display text-[20px] font-medium tracking-[-0.03em] text-white/25">
-              {c}
-            </span>
-          ))}
-        </div>
-      </div>
     </section>
   );
 }

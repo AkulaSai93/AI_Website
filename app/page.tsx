@@ -3,6 +3,7 @@ import Hero from "@/components/hero/Hero";
 import About from "@/components/About";
 import Products from "@/components/products/Products";
 import Benefits from "@/components/Benefits";
+import ScrollMarquee from "@/components/ScrollMarquee";
 import Impact from "@/components/Impact";
 import Outcomes from "@/components/Outcomes";
 import Faqs from "@/components/Faqs";
@@ -19,6 +20,7 @@ export default function Home() {
       <About />
       <Benefits />
       <Products />
+      <ScrollMarquee />
       <Impact />
       <Outcomes />
       <FinalCta />

@@ -46,71 +46,73 @@ const Kicker = ({ children }: { children: React.ReactNode }) => (
   <p className="text-[7px] font-medium uppercase tracking-[0.16em] text-white/40">{children}</p>
 );
 
-/* ---------- LMS on a phone ---------- */
+/* ---------- LMS: live class ---------- */
 export function PhoneCard() {
-  const lessons = [
-    { t: "Prompting basics", m: "12m", done: true },
-    { t: "Build an agent", m: "24m", active: true },
-    { t: "Ship to production", m: "16m" },
+  const people = [
+    { i: "AK", c: "#b99cff" },
+    { i: "SR", c: "#3ddc97" },
+    { i: "MV", c: "#ffb547" },
+    { i: "PJ", c: "#4d5dff" },
   ];
+  const bars = [4, 7, 11, 6, 9, 5, 8];
   return (
-    <div className="relative w-[170px]">
-      <div className="absolute inset-x-4 bottom-2 h-24 rounded-full blur-2xl" style={{ background: `rgba(${lilac.rgb},0.45)` }} />
-      <div
-        className="relative mx-auto w-[148px] rounded-[26px] p-[3px]"
-        style={{
-          background: "linear-gradient(160deg,#5a5a66,#1a1a20 40%,#2a2a33 70%,#6b6b78)",
-          boxShadow: "0 40px 70px -25px rgba(0,0,0,0.95)",
-        }}
-      >
-        <div className="relative overflow-hidden rounded-[23px] bg-[#07070a] px-3 pb-3 pt-2.5">
-          {/* reflection */}
-          <div aria-hidden className="pointer-events-none absolute -left-10 -top-10 h-40 w-24 rotate-[25deg] bg-white/[0.05]" />
-          <div className="mx-auto h-[14px] w-[46px] rounded-full bg-black ring-1 ring-white/10" />
-          <div className="mt-2.5 flex items-center justify-between">
-            <div>
-              <p className="text-[6px] text-white/40">Good evening</p>
-              <p className="text-[10px] font-medium leading-tight text-white">Rahul</p>
-            </div>
-            <span className="grid h-5 w-5 place-items-center rounded-full bg-gradient-to-br from-[#b99cff] to-[#f0c9ff] text-[7px] font-semibold text-ink">
-              R
-            </span>
-          </div>
+    <Glass accent={lilac} className="w-[210px] p-3" glowAt="30% 0%">
+      {/* header */}
+      <div className="flex items-center justify-between">
+        <span className="flex items-center gap-1 rounded-full bg-[#ff4d6d]/15 px-1.5 py-0.5 text-[6.5px] font-semibold uppercase tracking-wider text-[#ff8fa3]">
+          <span className="h-1 w-1 animate-pulse rounded-full bg-[#ff4d6d]" /> Live
+        </span>
+        <span className="text-[6.5px] text-white/45">124 watching</span>
+      </div>
 
-          {/* course hero tile */}
-          <div className="relative mt-2.5 overflow-hidden rounded-[8px] bg-gradient-to-br from-[#7c5cff] via-[#b38cff] to-[#f3c8ff] p-2 text-ink">
-            <div className="absolute -right-4 -top-4 h-14 w-14 rounded-full bg-white/30 blur-md" />
-            <p className="relative text-[5.5px] font-semibold uppercase tracking-wider opacity-70">AI Foundations</p>
-            <p className="relative mt-0.5 text-[9px] font-semibold leading-tight">Build your first agent</p>
-            <div className="relative mt-2 flex items-center gap-1.5">
-              <div className="h-[3px] flex-1 rounded-full bg-black/15">
-                <div className="h-full w-[62%] rounded-full bg-ink" />
-              </div>
-              <span className="text-[6px] font-semibold">62%</span>
-            </div>
-          </div>
-
-          <div className="mt-2 space-y-1">
-            {lessons.map((l) => (
-              <div
-                key={l.t}
-                className={`flex items-center gap-1.5 rounded-[5px] px-1.5 py-1 ${l.active ? "bg-white/[0.07]" : ""}`}
-              >
-                <span
-                  className={`grid h-3 w-3 shrink-0 place-items-center rounded-full text-[5px] ${
-                    l.done ? "bg-[#a77bff] text-ink" : l.active ? "ring-1 ring-[#a77bff]" : "ring-1 ring-white/15"
-                  }`}
-                >
-                  {l.done ? "✓" : ""}
-                </span>
-                <span className={`flex-1 truncate text-[6.5px] ${l.active ? "text-white" : "text-white/55"}`}>{l.t}</span>
-                <span className="text-[5.5px] text-white/35">{l.m}</span>
-              </div>
+      {/* video tile */}
+      <div className="relative mt-2.5 h-[92px] overflow-hidden rounded-[7px] bg-gradient-to-br from-[#2a1d5c] via-[#4b2f9e] to-[#b38cff]">
+        <div className="absolute -right-6 -top-8 h-24 w-24 rounded-full bg-white/20 blur-xl" />
+        {/* instructor, speaking */}
+        <div className="absolute left-1/2 top-[44%] grid -translate-x-1/2 -translate-y-1/2 place-items-center">
+          <span className="animate-ping-soft absolute h-10 w-10 rounded-full border border-white/50" />
+          <span className="relative grid h-10 w-10 place-items-center rounded-full bg-gradient-to-br from-[#f0c9ff] to-[#b99cff] text-[10px] font-semibold text-ink ring-2 ring-white/40">
+            NK
+          </span>
+        </div>
+        <div className="absolute inset-x-2 bottom-1.5 flex items-center justify-between">
+          <span className="rounded-[3px] bg-black/35 px-1.5 py-0.5 text-[6.5px] text-white backdrop-blur">Neha · Instructor</span>
+          <span className="flex h-3 items-end gap-[1.5px]">
+            {bars.map((h, i) => (
+              <span key={i} className="animate-wave w-[1.5px] rounded-full bg-white" style={{ height: h, animationDelay: `${i * 90}ms` }} />
             ))}
-          </div>
+          </span>
         </div>
       </div>
-    </div>
+
+      {/* session */}
+      <p className="mt-2.5 text-[9px] font-medium leading-tight text-white">Build your first agent</p>
+      <div className="mt-1.5 flex items-center gap-1.5">
+        <div className="h-[3px] flex-1 overflow-hidden rounded-full bg-white/10">
+          <div className="h-full w-[62%] rounded-full bg-gradient-to-r from-[#a77bff] to-[#f0c9ff]" />
+        </div>
+        <span className="font-mono text-[6px] text-white/50">24:10</span>
+      </div>
+
+      {/* attendees + Q&A */}
+      <div className="mt-2.5 flex items-center justify-between border-t border-white/[0.06] pt-2">
+        <div className="flex items-center">
+          <div className="flex -space-x-1.5">
+            {people.map((p) => (
+              <span
+                key={p.i}
+                className="grid h-[18px] w-[18px] place-items-center rounded-full text-[5.5px] font-semibold text-ink ring-2 ring-[#0a0a0d]"
+                style={{ background: p.c }}
+              >
+                {p.i}
+              </span>
+            ))}
+          </div>
+          <span className="ml-1.5 text-[6.5px] text-white/45">+120</span>
+        </div>
+        <span className="rounded-full bg-[#a77bff]/15 px-1.5 py-0.5 text-[6.5px] font-medium text-[#c8b5ff]">8 questions</span>
+      </div>
+    </Glass>
   );
 }
 

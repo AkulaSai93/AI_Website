@@ -144,7 +144,7 @@ export default function Outcomes() {
           <div className="flex flex-col items-center gap-5 border-t border-line pt-6 text-center md:flex-row md:justify-between md:text-left">
             <div>
               <h3 className="font-display text-[20px] font-medium leading-tight tracking-[-0.02em]">
-                Ready to see Nova <span className="text-ember">in action?</span>
+                Ready to see Nova in action?
               </h3>
               <p className="mt-1.5 text-[14px] leading-relaxed text-white/55">
                 Book a demo on your own data and see all three outcomes on one platform.
@@ -153,15 +153,7 @@ export default function Outcomes() {
                 4 products <span>·</span> 1 data layer <span>·</span> AI built in
               </p>
             </div>
-            <a href="#enquire" data-magnetic className="group relative inline-flex shrink-0 overflow-hidden rounded-[6px] p-[1.5px]">
-              <span
-                aria-hidden
-                className="animate-rotate-slow absolute left-1/2 top-1/2 aspect-square w-[160%] -translate-x-1/2 -translate-y-1/2"
-                style={{
-                  animationDuration: "4s",
-                  background: "conic-gradient(from 0deg, transparent 0 70%, #a5b0ff 85%, #fff 92%, transparent 100%)",
-                }}
-              />
+            <a href="#enquire" data-magnetic className="group relative inline-flex shrink-0 rounded-[6px]">
               <span className="relative z-[2] inline-flex items-center gap-2 whitespace-nowrap rounded-[5px] bg-ember px-6 py-3.5 text-[15px] font-semibold text-white transition-colors group-hover:bg-[#3d4df0]">
                 Enquire now
                 <svg viewBox="0 0 16 16" className="h-4 w-4 fill-none stroke-current" strokeWidth="1.8">

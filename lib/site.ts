@@ -5,11 +5,11 @@ export const brand = {
 };
 
 export const navLinks = [
+  { label: "About", href: "#about" },
+  { label: "Benefits", href: "#benefits" },
   { label: "Products", href: "#products" },
-  { label: "Solutions", href: "#solutions" },
-  { label: "Pricing", href: "#pricing" },
-  { label: "Resources", href: "#resources" },
-  { label: "Company", href: "#company" },
+  { label: "Impact", href: "#impact" },
+  { label: "FAQs", href: "#faqs" },
 ];
 
 export type Product = {
