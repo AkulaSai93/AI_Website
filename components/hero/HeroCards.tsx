@@ -1,0 +1,332 @@
+// Premium floating product cards for the hero: glass shells, gradient edges,
+// colour-tinted depth and small live details. All coded, no image assets.
+
+type Accent = { rgb: string; hex: string };
+
+const lilac: Accent = { rgb: "167,123,255", hex: "#a77bff" };
+const mint: Accent = { rgb: "61,220,151", hex: "#3ddc97" };
+const amber: Accent = { rgb: "255,181,71", hex: "#ffb547" };
+const blue: Accent = { rgb: "77,93,255", hex: "#4d5dff" };
+const violet: Accent = { rgb: "139,92,255", hex: "#8b5cff" };
+
+/* Glass shell: gradient hairline edge, tinted glow, top sheen, deep shadow */
+function Glass({
+  accent,
+  className = "",
+  glowAt = "50% 0%",
+  children,
+}: {
+  accent: Accent;
+  className?: string;
+  glowAt?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div
+      className="relative rounded-[10px] p-px"
+      style={{
+        background: `linear-gradient(155deg, rgba(255,255,255,0.32), rgba(255,255,255,0.05) 35%, rgba(255,255,255,0.02) 65%, rgba(${accent.rgb},0.55))`,
+        boxShadow: `0 40px 80px -30px rgba(0,0,0,0.95), 0 20px 60px -30px rgba(${accent.rgb},0.45)`,
+      }}
+    >
+      <div className={`relative overflow-hidden rounded-[9px] bg-[#0a0a0d] ${className}`}>
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0"
+          style={{ background: `radial-gradient(90% 70% at ${glowAt}, rgba(${accent.rgb},0.22), transparent 65%)` }}
+        />
+        <div aria-hidden className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent" />
+        <div className="relative">{children}</div>
+      </div>
+    </div>
+  );
+}
+
+const Kicker = ({ children }: { children: React.ReactNode }) => (
+  <p className="text-[7px] font-medium uppercase tracking-[0.16em] text-white/40">{children}</p>
+);
+
+/* ---------- LMS on a phone ---------- */
+export function PhoneCard() {
+  const lessons = [
+    { t: "Prompting basics", m: "12m", done: true },
+    { t: "Build an agent", m: "24m", active: true },
+    { t: "Ship to production", m: "16m" },
+  ];
+  return (
+    <div className="relative w-[170px]">
+      <div className="absolute inset-x-4 bottom-2 h-24 rounded-full blur-2xl" style={{ background: `rgba(${lilac.rgb},0.45)` }} />
+      <div
+        className="relative mx-auto w-[148px] rounded-[26px] p-[3px]"
+        style={{
+          background: "linear-gradient(160deg,#5a5a66,#1a1a20 40%,#2a2a33 70%,#6b6b78)",
+          boxShadow: "0 40px 70px -25px rgba(0,0,0,0.95)",
+        }}
+      >
+        <div className="relative overflow-hidden rounded-[23px] bg-[#07070a] px-3 pb-3 pt-2.5">
+          {/* reflection */}
+          <div aria-hidden className="pointer-events-none absolute -left-10 -top-10 h-40 w-24 rotate-[25deg] bg-white/[0.05]" />
+          <div className="mx-auto h-[14px] w-[46px] rounded-full bg-black ring-1 ring-white/10" />
+          <div className="mt-2.5 flex items-center justify-between">
+            <div>
+              <p className="text-[6px] text-white/40">Good evening</p>
+              <p className="text-[10px] font-medium leading-tight text-white">Rahul</p>
+            </div>
+            <span className="grid h-5 w-5 place-items-center rounded-full bg-gradient-to-br from-[#b99cff] to-[#f0c9ff] text-[7px] font-semibold text-ink">
+              R
+            </span>
+          </div>
+
+          {/* course hero tile */}
+          <div className="relative mt-2.5 overflow-hidden rounded-[8px] bg-gradient-to-br from-[#7c5cff] via-[#b38cff] to-[#f3c8ff] p-2 text-ink">
+            <div className="absolute -right-4 -top-4 h-14 w-14 rounded-full bg-white/30 blur-md" />
+            <p className="relative text-[5.5px] font-semibold uppercase tracking-wider opacity-70">AI Foundations</p>
+            <p className="relative mt-0.5 text-[9px] font-semibold leading-tight">Build your first agent</p>
+            <div className="relative mt-2 flex items-center gap-1.5">
+              <div className="h-[3px] flex-1 rounded-full bg-black/15">
+                <div className="h-full w-[62%] rounded-full bg-ink" />
+              </div>
+              <span className="text-[6px] font-semibold">62%</span>
+            </div>
+          </div>
+
+          <div className="mt-2 space-y-1">
+            {lessons.map((l) => (
+              <div
+                key={l.t}
+                className={`flex items-center gap-1.5 rounded-[5px] px-1.5 py-1 ${l.active ? "bg-white/[0.07]" : ""}`}
+              >
+                <span
+                  className={`grid h-3 w-3 shrink-0 place-items-center rounded-full text-[5px] ${
+                    l.done ? "bg-[#a77bff] text-ink" : l.active ? "ring-1 ring-[#a77bff]" : "ring-1 ring-white/15"
+                  }`}
+                >
+                  {l.done ? "✓" : ""}
+                </span>
+                <span className={`flex-1 truncate text-[6.5px] ${l.active ? "text-white" : "text-white/55"}`}>{l.t}</span>
+                <span className="text-[5.5px] text-white/35">{l.m}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/* ---------- AI calling agent: live voice orb ---------- */
+export function AgentDeviceCard() {
+  const bars = [5, 9, 14, 8, 16, 11, 18, 7, 13, 9, 15, 6];
+  return (
+    <Glass accent={mint} className="w-[170px] p-3" glowAt="50% 20%">
+      <div className="flex items-center justify-between">
+        <span className="flex items-center gap-1 rounded-full bg-[#3ddc97]/15 px-1.5 py-0.5 text-[6.5px] font-medium text-[#3ddc97]">
+          <span className="h-1 w-1 animate-pulse rounded-full bg-[#3ddc97]" /> On call
+        </span>
+        <span className="font-mono text-[7px] text-white/45">02:14</span>
+      </div>
+
+      {/* orb */}
+      <div className="relative mx-auto mt-3 grid h-[66px] w-[66px] place-items-center">
+        <span className="animate-ping-soft absolute inset-2 rounded-full border border-[#3ddc97]/40" />
+        <span className="absolute inset-0 rounded-full border border-white/[0.06]" />
+        <span
+          className="animate-rotate-slow absolute inset-1.5 rounded-full opacity-80"
+          style={{ background: "conic-gradient(from 0deg, #3ddc97, #4d5dff, #a77bff, #3ddc97)", filter: "blur(6px)" }}
+        />
+        <span
+          className="relative h-11 w-11 rounded-full"
+          style={{
+            background: "radial-gradient(circle at 35% 30%, #d9fff0, #3ddc97 35%, #0f5c46 80%)",
+            boxShadow: "0 0 24px rgba(61,220,151,0.6), inset 0 -6px 12px rgba(0,0,0,0.35)",
+          }}
+        />
+      </div>
+
+      <p className="mt-2.5 text-center text-[9px] font-medium text-white">Aria</p>
+      <p className="text-center text-[6.5px] text-white/40">Calling Priya · Hindi</p>
+
+      <div className="mt-2 flex h-4 items-center justify-center gap-[2px]">
+        {bars.map((b, i) => (
+          <span
+            key={i}
+            className="animate-wave w-[2px] rounded-full bg-gradient-to-t from-[#3ddc97] to-white/80"
+            style={{ height: b, animationDelay: `${i * 80}ms` }}
+          />
+        ))}
+      </div>
+
+      <div className="mt-2 flex items-center justify-between rounded-[6px] border border-white/[0.07] bg-white/[0.03] px-2 py-1.5">
+        <span className="text-[6.5px] text-white/70">Demo booked · Fri 4pm</span>
+        <span className="text-[7px] text-[#3ddc97]">✓</span>
+      </div>
+    </Glass>
+  );
+}
+
+/* ---------- CRM pipeline ---------- */
+export function DashboardCard() {
+  const stages = [
+    { n: "New", v: 48, w: "100%" },
+    { n: "Qualified", v: 31, w: "68%" },
+    { n: "Proposal", v: 18, w: "42%" },
+    { n: "Won", v: 12, w: "28%" },
+  ];
+  return (
+    <Glass accent={amber} className="w-[230px] p-3.5" glowAt="85% 10%">
+      <div className="flex items-start justify-between">
+        <div>
+          <Kicker>Pipeline value</Kicker>
+          <p className="mt-0.5 text-[18px] font-light tracking-[-0.03em] text-white">
+            ₹1.42<span className="text-white/40">Cr</span>
+          </p>
+        </div>
+        <div className="flex -space-x-1.5">
+          {["#ffb547", "#a77bff", "#3ddc97"].map((c, i) => (
+            <span
+              key={c}
+              className="grid h-5 w-5 place-items-center rounded-full text-[6px] font-semibold text-ink ring-2 ring-[#0a0a0d]"
+              style={{ background: c }}
+            >
+              {"ASK"[i]}
+            </span>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-3 space-y-1.5">
+        {stages.map((s, i) => (
+          <div key={s.n} className="flex items-center gap-2">
+            <span className="w-[42px] text-[6.5px] text-white/45">{s.n}</span>
+            <div className="h-[6px] flex-1 overflow-hidden rounded-full bg-white/[0.05]">
+              <div
+                className="h-full rounded-full"
+                style={{
+                  width: s.w,
+                  background:
+                    i === 3
+                      ? "linear-gradient(90deg,#ffb547,#ffd79a)"
+                      : `linear-gradient(90deg, rgba(255,181,71,${0.25 + i * 0.12}), rgba(255,181,71,${0.45 + i * 0.12}))`,
+                }}
+              />
+            </div>
+            <span className="w-4 text-right font-mono text-[6.5px] text-white/60">{s.v}</span>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-3 flex items-center justify-between border-t border-white/[0.06] pt-2">
+        <span className="text-[6.5px] text-white/45">AI score · Northwind Edu</span>
+        <span className="rounded-full bg-[#ffb547]/15 px-1.5 py-0.5 text-[6.5px] font-medium text-[#ffb547]">92 hot</span>
+      </div>
+    </Glass>
+  );
+}
+
+/* ---------- Revenue ---------- */
+export function RevenueCard() {
+  return (
+    <Glass accent={blue} className="w-[250px] p-3.5" glowAt="50% 100%">
+      <div className="flex items-start justify-between">
+        <div>
+          <Kicker>Revenue · this month</Kicker>
+          <p className="mt-0.5 text-[24px] font-light leading-none tracking-[-0.04em] text-white">₹48.2L</p>
+        </div>
+        <span className="rounded-full bg-[#4d5dff]/20 px-2 py-0.5 text-[7px] font-medium text-[#a5b0ff]">▲ 24%</span>
+      </div>
+
+      <div className="relative mt-3">
+        <svg viewBox="0 0 220 70" className="h-[70px] w-full" fill="none">
+          <defs>
+            <linearGradient id="rev-area" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#4d5dff" stopOpacity="0.45" />
+              <stop offset="1" stopColor="#4d5dff" stopOpacity="0" />
+            </linearGradient>
+            <linearGradient id="rev-line" x1="0" x2="1">
+              <stop offset="0" stopColor="#4d5dff" stopOpacity="0.4" />
+              <stop offset="1" stopColor="#a5b0ff" />
+            </linearGradient>
+          </defs>
+          {[18, 36, 54].map((y) => (
+            <line key={y} x1="0" x2="220" y1={y} y2={y} stroke="white" strokeOpacity="0.05" strokeDasharray="2 3" />
+          ))}
+          <path
+            d="M0 58 C 20 54, 30 46, 50 48 S 80 40, 100 34 S 130 38, 150 26 S 185 18, 220 8 L220 70 L0 70 Z"
+            fill="url(#rev-area)"
+          />
+          <path
+            d="M0 58 C 20 54, 30 46, 50 48 S 80 40, 100 34 S 130 38, 150 26 S 185 18, 220 8"
+            stroke="url(#rev-line)"
+            strokeWidth="1.8"
+          />
+          <line x1="150" x2="150" y1="26" y2="70" stroke="#a5b0ff" strokeOpacity="0.35" strokeDasharray="2 2" />
+          <circle cx="150" cy="26" r="7" fill="#4d5dff" opacity="0.25" className="animate-ping-soft" style={{ transformOrigin: "150px 26px" }} />
+          <circle cx="150" cy="26" r="3" fill="#fff" stroke="#4d5dff" strokeWidth="2" />
+        </svg>
+        <div className="absolute left-[54%] top-0 -translate-x-1/2 rounded-[4px] border border-white/10 bg-[#121218]/90 px-1.5 py-1 shadow-lg backdrop-blur">
+          <p className="text-[5.5px] text-white/45">22 Nov</p>
+          <p className="text-[8px] font-medium text-white">₹3.1L</p>
+        </div>
+      </div>
+
+      <div className="mt-2 grid grid-cols-3 gap-1.5">
+        {[
+          ["Leads", "5.9k"],
+          ["Won", "412"],
+          ["Avg deal", "₹11.7k"],
+        ].map(([k, v]) => (
+          <div key={k} className="rounded-[5px] bg-white/[0.04] px-1.5 py-1">
+            <p className="text-[5.5px] text-white/40">{k}</p>
+            <p className="text-[8px] text-white">{v}</p>
+          </div>
+        ))}
+      </div>
+    </Glass>
+  );
+}
+
+/* ---------- LMS certificate ---------- */
+export function CertificateCard() {
+  return (
+    <Glass accent={violet} className="w-[210px] p-3.5" glowAt="50% 35%">
+      <div className="flex items-center justify-between">
+        <Kicker>Credential</Kicker>
+        <span className="flex items-center gap-1 rounded-full bg-[#8b5cff]/20 px-1.5 py-0.5 text-[6.5px] font-medium text-[#c8b5ff]">
+          ✓ Verified
+        </span>
+      </div>
+
+      {/* seal */}
+      <div className="relative mx-auto mt-3 grid h-[74px] w-[74px] place-items-center">
+        <span
+          className="animate-rotate-slow absolute inset-0 rounded-full"
+          style={{
+            background:
+              "repeating-conic-gradient(from 0deg, rgba(200,181,255,0.9) 0deg 2deg, transparent 2deg 10deg)",
+            WebkitMask: "radial-gradient(circle, transparent 30px, #000 31px, #000 36px, transparent 37px)",
+            mask: "radial-gradient(circle, transparent 30px, #000 31px, #000 36px, transparent 37px)",
+          }}
+        />
+        <span
+          className="relative grid h-[52px] w-[52px] place-items-center rounded-full"
+          style={{
+            background: "radial-gradient(circle at 35% 30%, #e9dfff, #8b5cff 45%, #2a1a66 95%)",
+            boxShadow: "0 0 30px rgba(139,92,255,0.55), inset 0 -6px 12px rgba(0,0,0,0.35)",
+          }}
+        >
+          <svg viewBox="0 0 24 24" className="h-5 w-5 fill-white">
+            <path d="M12 2 9.5 7.5 3.5 8.3l4.4 4.2-1.1 6L12 15.6l5.2 2.9-1.1-6 4.4-4.2-6-.8z" />
+          </svg>
+        </span>
+      </div>
+
+      <p className="mt-3 text-center text-[11px] font-medium text-white">Rahul Mehta</p>
+      <p className="text-center text-[6.5px] text-white/45">AI Foundations · Cohort 14</p>
+
+      <div className="mt-2.5 flex items-center justify-between rounded-[6px] border border-white/[0.07] bg-white/[0.03] px-2 py-1.5">
+        <span className="font-mono text-[6px] text-white/40">ID NV-2026-0142</span>
+        <span className="text-[6.5px] text-[#c8b5ff]">Share →</span>
+      </div>
+    </Glass>
+  );
+}
